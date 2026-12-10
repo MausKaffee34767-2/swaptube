@@ -239,7 +239,9 @@ mv "$TEMPFILE" "$OUTPUT_DIR"
 
 # Play video if compilation succeeded, and not in smoketest-only mode
 if [ $RESULT -ne 1 ] && [ $SKIP_RENDER -eq 0 ]; then
-    ./play.sh ${PROJECT_NAME}
+    # this is so i can locally use celluloid instead of vlc
+    # TODO: maybe document it
+    ./play.sh ${PROJECT_NAME} ${MEDIA_PLAYER}
 fi
 
 exit $RESULT

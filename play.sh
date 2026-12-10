@@ -6,7 +6,7 @@ check_media_player_exists() {
         return 0
     fi
 
-    for candidate in vlc mpv ffplay; do
+    for candidate in vlc celluloid mpv ffplay; do
         if command -v "$candidate" >/dev/null 2>&1; then
             MEDIA_PLAYER="$candidate"
             echo "play.sh: Using available media player: $MEDIA_PLAYER"
@@ -14,7 +14,7 @@ check_media_player_exists() {
         fi
     done
 
-    echo "play.sh: Error - No supported media player found (tried: vlc, mpv, ffplay)."
+    echo "play.sh: Error - No supported media player found (tried: vlc, celluloid, mpv, ffplay)."
     echo "Please install one of them or specify manually."
     exit 1
 }
