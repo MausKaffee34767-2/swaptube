@@ -77,6 +77,10 @@ if(CMAKE_HIP_COMPILER AND NOT COMPUTE_LANG OR COMPUTE_LANG STREQUAL "HIP")
     # -O2 gives ~20x speedup on HIP and fixes some issues with HIP compilation
     add_compile_options($<$<COMPILE_LANGUAGE:HIP>:-O2> $<$<COMPILE_LANGUAGE:HIP>:-fgpu-rdc>)
     add_link_options($<$<COMPILE_LANGUAGE:HIP>:-fgpu-rdc>)
+    if(NOT CMAKE_HIP_COMPILER_ROCM_ROOT)
+        message(FATAL_ERROR "CMAKE_HIP_COMPILER_ROCM_ROOT not set")
+    endif()
+    list(APPEND GPU_INCLUDE_DIRS "${CMAKE_HIP_COMPILER_ROCM_ROOT}/include/hipccl")
 elseif(CMAKE_CUDA_COMPILER AND NOT COMPUTE_LANG OR COMPUTE_LANG STREQUAL "CUDA")
     message(STATUS "CUDA compiler detected.")
     enable_language(CUDA)
@@ -117,6 +121,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     "/usr/include/gdk-pixbuf-2.0"
     "/usr/include/cairo"
     ${PNG_INCLUDE_DIR}
+    ${GPU_INCLUDE_DIRS}
 )
 
 target_link_libraries(
