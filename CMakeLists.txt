@@ -53,9 +53,11 @@ if(CMAKE_HIP_COMPILER AND NOT COMPUTE_LANG OR COMPUTE_LANG STREQUAL "HIP")
     foreach(cuda_file ${CUDA_TO_TRANSLATE})
         file(RELATIVE_PATH rel_path "${CMAKE_SOURCE_DIR}/src/CUDA" "${cuda_file}")
         set(hip_file "${CMAKE_SOURCE_DIR}/src/HIP/${rel_path}")
+        get_filename_component(hip_directory "${hip_file}" DIRECTORY)
         add_custom_command(
             OUTPUT ${hip_file}
             COMMAND echo "Hipifying ${rel_path}"
+            COMMAND ${CMAKE_COMMAND} -E make_directory ${hip_directory}
             COMMAND ${HIPIFY_PERL} ${cuda_file} > ${hip_file}
             DEPENDS ${cuda_file}
             VERBATIM
